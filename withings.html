@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9JcRFOuITAMB/RzCkofyI8KeAs+I6V2zpXTEZHnTMVk='; style-src 'sha256-Je/UppNu/Cr6WtM5gCVb3ecU30xcdJtSteAT/KJ+D+0='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily OS sign-in</title>
+<style>body{font:16px/1.5 -apple-system,system-ui,sans-serif;margin:2rem;max-width:32rem;color:#1f2933}</style>
+</head>
+<body>
+<p>Returning to Daily OS on your tailnet.</p>
+<p>If nothing happens, open Daily OS and start Connect Withings again from Sources.</p>
+<script>
+(function () {
+  var target = "https://mini-1.taile0ed28.ts.net:8443/oauth/withings/callback";
+  var given = new URLSearchParams(window.location.search);
+  var out = new URLSearchParams();
+  ["code", "state", "error"].forEach(function (k) {
+    if (given.has(k)) out.set(k, given.get(k));
+  });
+  window.location.replace(target + "?" + out.toString());
+})();
+</script>
+</body>
+</html>
